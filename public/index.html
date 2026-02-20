@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reservas Hoteleras</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <h1>HotelBooking</h1>
+            </div>
+            <nav class="nav">
+                <a href="#reservas" class="nav-link active">Reservas</a>
+                <a href="#nueva" class="nav-link">Nueva Reserva</a>
+                <a href="#estadisticas" class="nav-link">Estadísticas</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">Sistema de Gestión de Reservas</h2>
+            <p class="hero-subtitle">Administra tus reservas hoteleras de manera eficiente y profesional</p>
+            <button class="btn btn-primary btn-large" onclick="showNewReservationForm()">
+                <i class="fas fa-plus-circle"></i> Nueva Reserva
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Estadísticas -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-reservas">0</h3>
+                            <p>Total Reservas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="reservas-confirmadas">0</h3>
+                            <p>Confirmadas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="reservas-pendientes">0</h3>
+                            <p>Pendientes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="ingresos-totales">$0</h3>
+                            <p>Ingresos Totales</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Formulario Nueva Reserva -->
+            <section id="nueva-reserva-section" class="form-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Nueva Reserva</h2>
+                    <button class="btn btn-secondary" onclick="hideNewReservationForm()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </div>
+                <form id="nueva-reserva-form" class="reservation-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="hotel"><i class="fas fa-hotel"></i> Hotel</label>
+                            <input type="text" id="hotel" name="hotel" placeholder="Nombre del hotel" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo_habitacion"><i class="fas fa-bed"></i> Tipo de Habitación</label>
+                            <select id="tipo_habitacion" name="tipo_habitacion" required>
+                                <option value="">Selecciona...</option>
+                                <option value="individual">Individual</option>
+                                <option value="doble">Doble</option>
+                                <option value="suite">Suite</option>
+                                <option value="suite de lujo">Suite de Lujo</option>
+                                <option value="suite familiar">Suite Familiar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="num_huespedes"><i class="fas fa-users"></i> Número de Huéspedes</label>
+                            <input type="number" id="num_huespedes" name="num_huespedes" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre_huesped"><i class="fas fa-user"></i> Nombre del Huésped</label>
+                            <input type="text" id="nombre_huesped" name="nombre_huesped" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email_huesped"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="email_huesped" name="email_huesped" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono_huesped"><i class="fas fa-phone"></i> Teléfono</label>
+                            <input type="tel" id="telefono_huesped" name="telefono_huesped" placeholder="+56 9 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha_inicio"><i class="fas fa-calendar"></i> Fecha de Entrada</label>
+                            <input type="date" id="fecha_inicio" name="fecha_inicio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha_fin"><i class="fas fa-calendar-check"></i> Fecha de Salida</label>
+                            <input type="date" id="fecha_fin" name="fecha_fin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="precio_por_noche"><i class="fas fa-money-bill"></i> Precio por Noche ($)</label>
+                            <input type="number" id="precio_por_noche" name="precio_por_noche" min="0" step="0.01" value="100">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-save"></i> Crear Reserva
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filtros -->
+            <section class="filters-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-filter"></i> Filtrar Reservas</h2>
+                    <button class="btn btn-secondary" onclick="limpiarFiltros()">
+                        <i class="fas fa-redo"></i> Limpiar Filtros
+                    </button>
+                </div>
+                <div class="filters-grid">
+                    <div class="form-group">
+                        <label for="filtro-hotel"><i class="fas fa-hotel"></i> Hotel</label>
+                        <input type="text" id="filtro-hotel" placeholder="Buscar por hotel...">
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-tipo"><i class="fas fa-bed"></i> Tipo de Habitación</label>
+                        <select id="filtro-tipo">
+                            <option value="">Todos</option>
+                            <option value="individual">Individual</option>
+                            <option value="doble">Doble</option>
+                            <option value="suite">Suite</option>
+                            <option value="suite de lujo">Suite de Lujo</option>
+                            <option value="suite familiar">Suite Familiar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-estado"><i class="fas fa-info-circle"></i> Estado</label>
+                        <select id="filtro-estado">
+                            <option value="">Todos</option>
+                            <option value="confirmada">Confirmada</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-fecha-inicio"><i class="fas fa-calendar"></i> Desde</label>
+                        <input type="date" id="filtro-fecha-inicio">
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-fecha-fin"><i class="fas fa-calendar-check"></i> Hasta</label>
+                        <input type="date" id="filtro-fecha-fin">
+                    </div>
+                    <div class="form-group">
+                        <button class="btn btn-primary" onclick="aplicarFiltros()" style="margin-top: 25px; width: 100%;">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lista de Reservas -->
+            <section class="reservations-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Lista de Reservas</h2>
+                    <div class="view-toggles">
+                        <button class="btn-toggle active" onclick="changeView('cards')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="btn-toggle" onclick="changeView('table')">
+                            <i class="fas fa-table"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Vista de Cards -->
+                <div id="cards-view" class="reservations-grid">
+                    <!-- Las tarjetas se cargarán dinámicamente aquí -->
+                </div>
+
+                <!-- Vista de Tabla -->
+                <div id="table-view" class="table-container" style="display: none;">
+                    <table class="reservations-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hotel</th>
+                                <th>Huésped</th>
+                                <th>Habitación</th>
+                                <th>Entrada</th>
+                                <th>Salida</th>
+                                <th>Huéspedes</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Las filas se cargarán dinámicamente aquí -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mensaje cuando no hay reservas -->
+                <div id="no-reservations" class="no-data" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No hay reservas</h3>
+                    <p>Comienza creando tu primera reserva</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal para editar reserva -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Editar Reserva</h2>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="edit-form" class="reservation-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit-hotel"><i class="fas fa-hotel"></i> Hotel</label>
+                        <input type="text" id="edit-hotel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-tipo_habitacion"><i class="fas fa-bed"></i> Tipo de Habitación</label>
+                        <select id="edit-tipo_habitacion" required>
+                            <option value="individual">Individual</option>
+                            <option value="doble">Doble</option>
+                            <option value="suite">Suite</option>
+                            <option value="suite de lujo">Suite de Lujo</option>
+                            <option value="suite familiar">Suite Familiar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-num_huespedes"><i class="fas fa-users"></i> Número de Huéspedes</label>
+                        <input type="number" id="edit-num_huespedes" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-estado"><i class="fas fa-info-circle"></i> Estado</label>
+                        <select id="edit-estado" required>
+                            <option value="confirmada">Confirmada</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-fecha_inicio"><i class="fas fa-calendar"></i> Fecha de Entrada</label>
+                        <input type="date" id="edit-fecha_inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-fecha_fin"><i class="fas fa-calendar-check"></i> Fecha de Salida</label>
+                        <input type="date" id="edit-fecha_fin" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 HotelBooking System. Desarrollado con <i class="fas fa-heart"></i></p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

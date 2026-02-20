@@ -1,0 +1,339 @@
+{
+  "info": {
+    "name": "API Reservas Hoteleras",
+    "description": "Colección completa de endpoints para la API de Reservas Hoteleras",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. CRUD Básico",
+      "item": [
+        {
+          "name": "Crear Reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hotel\": \"Hotel Paraíso\",\n  \"tipo_habitacion\": \"doble\",\n  \"num_huespedes\": 3,\n  \"nombre_huesped\": \"Juan Pérez\",\n  \"email_huesped\": \"juan@example.com\",\n  \"telefono_huesped\": \"+1234567890\",\n  \"fecha_inicio\": \"2023-05-15\",\n  \"fecha_fin\": \"2023-05-20\",\n  \"precio_por_noche\": 100\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"]
+            },
+            "description": "Crea una nueva reserva en el sistema"
+          }
+        },
+        {
+          "name": "Obtener Todas las Reservas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"]
+            },
+            "description": "Obtiene la lista completa de todas las reservas"
+          }
+        },
+        {
+          "name": "Obtener Reserva por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas", "1"]
+            },
+            "description": "Obtiene los detalles de una reserva específica"
+          }
+        },
+        {
+          "name": "Actualizar Reserva",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_habitacion\": \"suite familiar\",\n  \"num_huespedes\": 4\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas", "1"]
+            },
+            "description": "Actualiza la información de una reserva existente"
+          }
+        },
+        {
+          "name": "Eliminar Reserva",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas", "1"]
+            },
+            "description": "Elimina una reserva del sistema"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Filtros de Búsqueda",
+      "item": [
+        {
+          "name": "Filtrar por Hotel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?hotel=Hotel Paraíso",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"],
+              "query": [
+                {
+                  "key": "hotel",
+                  "value": "Hotel Paraíso"
+                }
+              ]
+            },
+            "description": "Filtra reservas por nombre de hotel"
+          }
+        },
+        {
+          "name": "Filtrar por Rango de Fechas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?fecha_inicio=2023-12-24&fecha_fin=2023-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"],
+              "query": [
+                {
+                  "key": "fecha_inicio",
+                  "value": "2023-12-24"
+                },
+                {
+                  "key": "fecha_fin",
+                  "value": "2023-12-31"
+                }
+              ]
+            },
+            "description": "Filtra reservas dentro de un rango de fechas específico"
+          }
+        },
+        {
+          "name": "Filtrar por Tipo de Habitación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?tipo_habitacion=suite",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"],
+              "query": [
+                {
+                  "key": "tipo_habitacion",
+                  "value": "suite"
+                }
+              ]
+            },
+            "description": "Filtra reservas por tipo de habitación"
+          }
+        },
+        {
+          "name": "Filtrar por Estado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?estado=confirmada",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "confirmada"
+                }
+              ]
+            },
+            "description": "Filtra reservas por estado (confirmada, pendiente, cancelada)"
+          }
+        },
+        {
+          "name": "Filtrar por Número de Huéspedes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?num_huespedes=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"],
+              "query": [
+                {
+                  "key": "num_huespedes",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Filtra reservas con el número especificado o más huéspedes"
+          }
+        },
+        {
+          "name": "Filtros Combinados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?hotel=Hotel Paraíso&estado=confirmada&num_huespedes=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"],
+              "query": [
+                {
+                  "key": "hotel",
+                  "value": "Hotel Paraíso"
+                },
+                {
+                  "key": "estado",
+                  "value": "confirmada"
+                },
+                {
+                  "key": "num_huespedes",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Ejemplo de múltiples filtros combinados"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Casos de Prueba",
+      "item": [
+        {
+          "name": "Crear Reserva - Suite de Lujo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hotel\": \"Hotel Romántico\",\n  \"tipo_habitacion\": \"suite de lujo\",\n  \"num_huespedes\": 2,\n  \"nombre_huesped\": \"Laura y Diego\",\n  \"email_huesped\": \"laura.diego@example.com\",\n  \"telefono_huesped\": \"+1555999888\",\n  \"fecha_inicio\": \"2023-09-01\",\n  \"fecha_fin\": \"2023-09-08\",\n  \"precio_por_noche\": 350\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Reserva - Grupo Grande",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hotel\": \"Hotel Aventura\",\n  \"tipo_habitacion\": \"habitación múltiple\",\n  \"num_huespedes\": 8,\n  \"nombre_huesped\": \"Grupo Aventureros\",\n  \"email_huesped\": \"aventureros@example.com\",\n  \"telefono_huesped\": \"+1555777666\",\n  \"fecha_inicio\": \"2023-10-10\",\n  \"fecha_fin\": \"2023-10-15\",\n  \"precio_por_noche\": 250\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"]
+            }
+          }
+        },
+        {
+          "name": "Error - Campos Faltantes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hotel\": \"Hotel Test\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"]
+            },
+            "description": "Debe retornar error 400 por campos faltantes"
+          }
+        },
+        {
+          "name": "Error - Fechas Inválidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hotel\": \"Hotel Test\",\n  \"tipo_habitacion\": \"doble\",\n  \"num_huespedes\": 2,\n  \"nombre_huesped\": \"Test User\",\n  \"email_huesped\": \"test@example.com\",\n  \"fecha_inicio\": \"2023-12-10\",\n  \"fecha_fin\": \"2023-12-05\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservas"]
+            },
+            "description": "Debe retornar error 400 porque fecha_fin es anterior a fecha_inicio"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Root - Información de API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        },
+        "description": "Obtiene información general de la API y sus endpoints disponibles"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
